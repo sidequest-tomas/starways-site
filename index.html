@@ -108,6 +108,7 @@ th{color:var(--muted);font-weight:500;width:38%;padding-right:12px}
 .shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
 .shots figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.shots.three{grid-template-columns:minmax(0,1fr);justify-items:center}.shots.three figure{max-width:300px}}
 .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .feat-grid h3{font-family:var(--display);font-weight:400;font-size:21px;color:var(--star);margin:0 0 8px}
 .feat-grid p{margin:0;font-size:15px}
