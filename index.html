@@ -107,6 +107,8 @@ th{color:var(--muted);font-weight:500;width:38%;padding-right:12px}
 .shots figure{margin:0;min-width:0}
 .shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
 .shots figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.shots.three{grid-template-columns:minmax(0,1fr);justify-items:center}.shots.three figure{max-width:300px}}
 .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .feat-grid h3{font-family:var(--display);font-weight:400;font-size:21px;color:var(--star);margin:0 0 8px}
 .feat-grid p{margin:0;font-size:15px}
@@ -175,12 +177,12 @@ footer{padding-block:36px;color:var(--muted);font-size:14px}
         <p><span lang="en">Screen up with the selfie camera, or screen down with the main camera. The accelerometer finds the zenith, the gyro waits until the phone is still, and the phone tells you what to do.</span><span lang="sv">Skärmen uppåt med selfiekameran, eller nedåt med huvudkameran. Accelerometern hittar zenit, gyrot väntar tills telefonen ligger still och telefonen säger vad du ska göra.</span></p>
       </li>
       <li>
-        <h3>Lock on sky</h3>
-        <p><span lang="en">60 frames are stacked and the stars are identified with no prior pointing. Constellations light up when it locks.</span><span lang="sv">60 bilder staplas och stjärnorna känns igen utan att appen vet åt vilket håll den pekar. Stjärnbilderna lyser upp när den låser.</span></p>
+        <h3><span lang="en">Lock on the sky</span><span lang="sv">Lås mot himlen</span></h3>
+        <p><span lang="en">A burst of short exposures is stacked into one picture, and the stars are identified without knowing where the phone points. Constellations light up when it locks.</span><span lang="sv">En serie korta exponeringar staplas till en bild, och stjärnorna känns igen utan att appen vet åt vilket håll telefonen pekar. Stjärnbilderna lyser upp när den låser.</span></p>
       </li>
       <li>
         <h3><span lang="en">Blue dot</span><span lang="sv">Blå prick</span></h3>
-        <p><span lang="en">Latitude and longitude on an offline map, with an uncertainty circle and a compass cone. Track keeps dead-reckoning when clouds roll in.</span><span lang="sv">Latitud och longitud på en offlinekarta, med osäkerhetscirkel och kompasskon. Track räknar vidare när molnen kommer.</span></p>
+        <p><span lang="en">Latitude and longitude on an offline map, with an uncertainty circle and a compass cone. Compare with GPS to spot jamming, and Track keeps dead-reckoning when clouds roll in.</span><span lang="sv">Latitud och longitud på en offlinekarta, med osäkerhetscirkel och kompasskon. Jämför med GPS för att upptäcka störningar, och Spåra räknar vidare när molnen kommer.</span></p>
       </li>
     </ol>
   </div>
@@ -192,7 +194,7 @@ footer{padding-block:36px;color:var(--muted);font-size:14px}
     <p class="sec-lede"><span lang="en">Starways is a backup and a cross-check against jammed or spoofed GPS. It is not a GPS replacement, and we don't claim it does.</span><span lang="sv">Starways är en reserv och en kontroll mot störd eller förfalskad GPS. Den ersätter inte GPS, och det påstår vi inte heller.</span></p>
     <div class="facts">
       <div class="fact"><span class="num">0.3 km</span><span class="lbl"><span lang="en">median error, 20 simulated skies</span><span lang="sv">medianfel, 20 simulerade himlar</span></span></div>
-      <div class="fact"><span class="num">5–50 km</span><span class="lbl"><span lang="en">expected under a real sky until field-tested</span><span lang="sv">väntat under riktig himmel tills det är fälttestat</span></span></div>
+      <div class="fact"><span class="num">3–10 km</span><span class="lbl"><span lang="en">in the first real-sky field tests</span><span lang="sv">i de första fälttesterna under riktig himmel</span></span></div>
       <div class="fact"><span class="num">1° = 111 km</span><span class="lbl"><span lang="en">why the 4-turn tilt calibration matters</span><span lang="sv">därför spelar kalibreringen med fyra vridningar roll</span></span></div>
     </div>
     <p class="note"><span lang="en">Needs a clear, dark sky. Light summer nights in the far north will not work. The beta test is how we find out what real phones and real skies give.</span><span lang="sv">Kräver klar och mörk himmel. Ljusa sommarnätter långt norrut fungerar inte. Betatestet är hur vi tar reda på vad riktiga telefoner och riktiga himlar ger.</span></p>
@@ -200,6 +202,24 @@ footer{padding-block:36px;color:var(--muted);font-size:14px}
 </section>
 
 <section id="new">
+  <div class="wrap">
+    <h2><span lang="en">New in 1.2</span><span lang="sv">Nytt i 1.2</span></h2>
+    <p class="sec-lede"><span lang="en">Learn the sky you navigate by. Still no network at all.</span><span lang="sv">Lär dig himlen du navigerar efter. Fortfarande helt utan nät.</span></p>
+    <div class="feat-grid">
+      <div class="card"><h3><span lang="en">Explore the sky</span><span lang="sv">Upptäck stjärnhimlen</span></h3><p><span lang="en">Hold up your phone and the camera view shows the names of the brightest stars, the constellations, the planets and the Moon in its right phase, with the horizon and compass points.</span><span lang="sv">Håll upp telefonen så visar kamerabilden namnen på de ljusaste stjärnorna, stjärnbilderna, planeterna och Månen med rätt fas, tillsammans med horisonten och väderstrecken.</span></p></div>
+      <div class="card"><h3><span lang="en">Locked on the real stars</span><span lang="sv">Låst mot de riktiga stjärnorna</span></h3><p><span lang="en">Phone compasses are often several degrees off. Tap Lock on the stars and hold still for a couple of seconds: Starways recognises the stars in the picture and pins the names exactly onto them, then follows your hand with the gyro.</span><span lang="sv">Telefonens kompass visar ofta flera grader fel. Tryck på Lås mot stjärnorna och håll stilla ett par sekunder. Starways känner igen stjärnorna i bilden och lägger namnen exakt på dem, och följer sedan handen med gyrot.</span></p></div>
+      <div class="card"><h3><span lang="en">Tap and find</span><span lang="sv">Tryck och hitta</span></h3><p><span lang="en">Tap a star or planet to see how high it stands, which way to look and when it rises and sets. Find shows an arrow to it, even when it is behind you or below the horizon.</span><span lang="sv">Tryck på en stjärna eller planet för att se hur högt den står, åt vilket håll du ska titta och när den går upp och ner. Sök visar en pil dit, även när den ligger bakom dig eller under horisonten.</span></p></div>
+    </div>
+    <div class="shots three">
+      <figure><img src="img/explore-en-540.jpg" width="540" height="1080" alt="Explore the sky: camera view with Orion, Taurus and Eridanus named above the forest horizon, locked on 31 stars" loading="lazy"><figcaption><span lang="en">Names on stars and constellations, locked on the stars</span><span lang="sv">Namn på stjärnor och stjärnbilder, låst mot stjärnorna</span></figcaption></figure>
+      <figure><img src="img/explore-info-en-540.jpg" width="540" height="1080" alt="Tapping the Moon: 85 % lit and waxing, 48 degrees above the horizon towards south, sets 05:21 and rises 10:24" loading="lazy"><figcaption><span lang="en">Tap the Moon or a star to learn more</span><span lang="sv">Tryck på Månen eller en stjärna för att lära dig mer</span></figcaption></figure>
+      <figure><img src="img/explore-night-en-540.jpg" width="540" height="1080" alt="Explore the sky in night mode: the same view in red only" loading="lazy"><figcaption><span lang="en">Night mode: red light only</span><span lang="sv">Nattläge: bara rött ljus</span></figcaption></figure>
+    </div>
+    <p class="note"><span lang="en"><b>1.1.2:</b> the app learns your phone's tilt error from GPS-checked fixes, and Go here guides you to a saved point with an arrow and voice.</span><span lang="sv"><b>1.1.2:</b> appen lär sig telefonens lutningsfel från mätningar som jämförts med GPS, och Gå hit leder dig till en sparad punkt med pil och röst.</span></p>
+  </div>
+</section>
+
+<section id="new-1-1">
   <div class="wrap">
     <h2><span lang="en">New in 1.1.0</span><span lang="sv">Nytt i 1.1.0</span></h2>
     <p class="sec-lede"><span lang="en">More ways to get a fix, and more to do with it. Still no network at all.</span><span lang="sv">Fler sätt att få en fix, och mer att göra med den. Fortfarande helt utan nät.</span></p>
@@ -284,7 +304,7 @@ footer{padding-block:36px;color:var(--muted);font-size:14px}
           <tr><th>Price</th><td>1 €, converted to local prices outside the euro area</td></tr>
           <tr><th>Network</th><td>None. No internet permission</td></tr>
           <tr><th>Sensors</th><td>Camera, accelerometer, gyro, compass, clock</td></tr>
-          <tr><th>Version</th><td>1.1.1, closed beta on Google Play</td></tr>
+          <tr><th>Version</th><td>1.2.0, closed beta on Google Play</td></tr>
           <tr><th>Guidance</th><td>Spoken instructions in Swedish or English, red night mode</td></tr>
           <tr><th>Languages</th><td>English, Swedish</td></tr>
         </table>
